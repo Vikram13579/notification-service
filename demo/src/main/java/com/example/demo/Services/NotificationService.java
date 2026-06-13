@@ -12,11 +12,16 @@ import com.example.demo.Notification.impl.WhatsAppNotificationChannel;
 
 @Service
 public class NotificationService {
-    NotificationChannel nC;
-    public void executeNotification(Message message){
+    
+    
+    private final NotificationFacotry factory;
 
-        NotificationChannel nC = NotificationFacotry.getNotificationInstance(message.getMessageType());
+    public NotificationService(NotificationFacotry factory) {  // injected
+        this.factory = factory;
+    };
 
-        nC.sendNotification(message);
-    }
+    public void executeNotification(Message message) {
+        factory.getChannel(message.getMessageType()).sendNotification(message);
+    };
+    
 }
