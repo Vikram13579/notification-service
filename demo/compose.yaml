@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  notification-service:
+    # 1. Tell Compose to look for the Dockerfile in the current directory
+    build: .
+    container_name: springboot-notification-app
+    ports:
+      - "8080:8080"
